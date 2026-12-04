@@ -7,6 +7,7 @@ the file the grader reads. It uses nothing but the standard library, reads no
 input, touches no network, and always produces the same bytes.
 """
 
+import hashlib
 import os
 import sys
 
@@ -64,7 +65,8 @@ def main():
         back = handle.read()
     if back != HEADLINE:
         raise SystemExit("read-back differs from the headline")
-    print("wrote %s (%d chars)" % (target, len(HEADLINE)))
+    digest = hashlib.sha256(back.encode("utf-8")).hexdigest()
+    print("wrote %s (%d chars, sha256 %s)" % (target, len(HEADLINE), digest))
     print(HEADLINE)
     return 0
 
